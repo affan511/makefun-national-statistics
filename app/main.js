@@ -5,6 +5,10 @@ import { homeView, economyView, peopleView, provincesView, provinceView, indicat
 
 const app = document.getElementById("app");
 const navLinks = [...document.querySelectorAll("header nav a")];
+const navToggle = document.getElementById("nav-toggle");
+
+// Close the mobile menu when a nav link is tapped.
+navLinks.forEach((a) => a.addEventListener("click", () => { if (navToggle) navToggle.checked = false; }));
 
 function parseHash() {
   const raw = location.hash.replace(/^#/, "") || "/";

@@ -38,8 +38,8 @@ footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px
 footer a { color: var(--muted); }
 
 /* Hero + headings */
-.hero { background: var(--navy); color: #fff; border-radius: 14px; padding: 22px 26px 20px; margin-bottom: 22px; }
-.hero h1 { margin: 6px 0 10px; font-size: 34px; line-height: 1.12; letter-spacing: -.5px; }
+.hero { background: var(--navy); color: #fff; border-radius: 14px; padding: 16px 26px 14px; margin-bottom: 22px; }
+.hero h1 { margin: 6px 0 10px; font-size: 30px; line-height: 1.12; letter-spacing: -.5px; }
 .eyebrow { margin: 0; color: #f2c14e; font-weight: 700; font-size: 13px; letter-spacing: 1.2px; text-transform: uppercase; }
 .lede { font-size: 17px; color: #d7e3ec; max-width: 62ch; margin: 0 0 18px; }
 .hero a { color: #f2c14e; }
@@ -66,7 +66,7 @@ footer a { color: var(--muted); }
 
 /* Map */
 .map-wrap { background: #dcebf0; border-radius: 10px; padding: 6px; margin-bottom: 14px; }
-.map-wrap svg { display: block; max-height: 350px; margin: 0 auto; }
+.map-wrap svg { display: block; max-height: 40vh; margin: 0 auto; }
 .isle { cursor: pointer; outline: none; }
 .isle polygon, .isle rect, .isle circle { transition: fill .15s ease; }
 .isle:hover polygon, .isle:hover rect, .isle:hover circle { fill: #1f5a5e; }
@@ -87,8 +87,8 @@ footer a { color: var(--muted); }
 .controls form { display: flex; gap: 8px; }
 .controls input[type="search"] { flex: 1; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; font: inherit; background: #fff; min-width: 0; }
 .controls button { padding: 10px 18px; border: 0; border-radius: 8px; background: var(--teal); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; background: #fff; }
+.chips { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 4px; scrollbar-width: thin; }
+.chip { flex: 0 0 auto; scroll-snap-align: start; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; color: var(--ink); font-size: 14px; font-weight: 600; background: #fff; }
 .chip.on { background: var(--navy); color: #fff; border-color: var(--navy); }
 .sorts { font-size: 14.5px; color: var(--muted); }
 .sorts a { font-weight: 700; text-decoration: none; }
@@ -139,4 +139,30 @@ svg text { font-family: inherit; }
 @media (max-width: 420px) {
   .kpis { grid-template-columns: 1fr; }
   body { font-size: 15px; }
+}
+
+/* Hamburger menu (below 640px): the checkbox holds the open state, the
+   label is the button, and the nav is a full-width dropdown under it. */
+.nav-toggle { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.nav-btn { display: none; }
+@media (max-width: 640px) {
+  .nav-btn { display: inline-flex; align-items: center; justify-content: center; margin-left: auto; width: 40px; height: 40px; border: 1px solid rgba(255,255,255,.45); border-radius: 8px; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; background: transparent; }
+  header nav { display: none; flex-basis: 100%; flex-direction: column; margin-left: 0; padding-bottom: 8px; }
+  header nav a { padding: 9px 12px; }
+  .nav-toggle:checked ~ nav { display: flex; }
+  .nav-toggle:focus-visible ~ .nav-btn { outline: 2px solid #f2c14e; outline-offset: 2px; }
+}
+
+/* Province table as stacked cards (below 600px): name + island on row one,
+   population right-aligned on row two. Applies only to the provinces table. */
+@media (max-width: 600px) {
+  .tbl-prov thead { display: none; }
+  .tbl-prov, .tbl-prov tbody { display: block; }
+  .tbl-prov tr { display: flex; flex-wrap: wrap; align-items: baseline; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 10px; padding: 8px 12px; background: #fff; }
+  .tbl-prov tr:hover td { background: transparent; }
+  .tbl-prov td { border-bottom: 0; padding: 3px 0; white-space: normal; }
+  .tbl-prov td:nth-child(1) { display: none; }
+  .tbl-prov td:nth-child(2) { flex: 1 1 auto; font-size: 16px; }
+  .tbl-prov td:nth-child(3) { flex: 0 0 auto; color: var(--muted); font-size: 13.5px; }
+  .tbl-prov td:nth-child(4) { flex: 1 1 100%; text-align: right; font-weight: 800; color: var(--navy); font-size: 16px; padding-top: 6px; border-top: 1px solid var(--line); margin-top: 4px; }
 }

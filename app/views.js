@@ -21,7 +21,7 @@ function mapCard(selectedKey) {
   const g = ISLAND_GROUPS.find((x) => x.key === selectedKey) || ISLAND_GROUPS[0];
   const provs = PROVINCES.filter((p) => p.island === g.key);
   const people = g.people ? `${g.people.toLocaleString("id-ID")} jiwa` : "—";
-  return card("Peta Indonesia — klik gugus pulau", "Peta skematik (bentuk pulau disederhanakan). Klik sebuah gugus pulau untuk melihat rinciannya di bawah peta.", `
+  return card("Peta Indonesia — klik gugus pulau", "Garis pantai disederhanakan dari bentuk sebenarnya. Angka di peta adalah pangsa penduduk nasional tiap pulau (Ditjen Dukcapil, Semester I 2024). Klik sebuah gugus pulau untuk melihat rinciannya di bawah peta.", `
     <div class="map-wrap">${islandMapSVG(g.key)}</div>
     <div class="map-panel">
       <div class="map-panel-head"><b>${g.key}</b><span>${String(g.share).replace(".", ",")}% penduduk nasional</span></div>
@@ -70,7 +70,7 @@ export function homeView(params) {
     ${kpi("8,57%", "Penduduk miskin", "Sep 2024 · 24,06 jt jiwa")}
   </div>
   <div class="grid2">
-    ${card("Pertumbuhan ekonomi, 2019–2024", "PDB tumbuh di atas 5% tiga tahun beruntun; 2020 terkontraksi karena pandemi.", lineChart(ECONOMY.growth.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis PDB Triwulan IV-2024")}
+    ${card("Pertumbuhan ekonomi, 2019–2024", "PDB tumbuh di atas 5% tiga tahun beruntun; 2020 terkontraksi karena pandemi. Tiap titik adalah angka setahun penuh — 2024: 5,03%; 5,02% adalah laju Q4 2024 (yoy), ukuran triwulanan yang berbeda.", lineChart(ECONOMY.growth.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis PDB Triwulan IV-2024")}
     ${card("Inflasi, 2019–2024", "Inflasi Desember year-on-year. Puncaknya 5,51% pada 2022, terendah 1,57% pada 2024.", vbars(ECONOMY.inflation.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis inflasi 2 Jan 2025")}
   </div>
   <div class="grid2">
@@ -92,14 +92,14 @@ export function economyView() {
   return `<div class="page-head"><h1>Ekonomi</h1><p class="lede">PDB, pertumbuhan, harga, dan struktur ekonomi Indonesia.</p></div>
   <div class="kpis">
     ${kpi("Rp22.139 T", "PDB nominal 2024", "Naik dari Rp20.892 T (2023)")}
-    ${kpi("5,03%", "Pertumbuhan 2024", "Q4 2024: 5,02% yoy")}
+    ${kpi("5,03%", "Pertumbuhan 2024", "Q4 2024 tumbuh 5,02% (yoy)")}
     ${kpi("Rp78,62 jt", "PDB per kapita", "≈ US$4.960 per tahun")}
     ${kpi("1,57%", "Inflasi 2024", "Terendah sejak 1998")}
     ${kpi("38,9%", "Rasio utang / PDB", "Sep 2024")}
     ${kpi("4,94%", "Konsumsi rumah tangga", "≈ 54% dari PDB")}
   </div>
   <div class="grid2">
-    ${card("Pertumbuhan ekonomi, 2019–2024", "Persen, ctc. Kontraksi 2020 (−2,07%) lalu pulih di atas 5% sejak 2022.", lineChart(ECONOMY.growth.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis PDB Triwulan IV-2024")}
+    ${card("Pertumbuhan ekonomi, 2019–2024", "Persen per tahun penuh (ctc). Kontraksi 2020 (−2,07%) lalu pulih di atas 5% sejak 2022. Tiap titik adalah angka setahun penuh — 2024: 5,03%; 5,02% adalah laju Q4 2024 (yoy), ukuran triwulanan yang berbeda.", lineChart(ECONOMY.growth.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis PDB Triwulan IV-2024")}
     ${card("Inflasi, 2019–2024", "Persen, Desember year-on-year.", vbars(ECONOMY.inflation.map((d) => ({ label: String(d.year), value: d.value })), { unit: "%" }), "", "BPS, rilis inflasi 2 Jan 2025")}
   </div>
   ${card("PDB nominal, 2016–2024", "Rp triliun, atas dasar harga berlaku. PDB nyaris dua kali lipat dalam sembilan tahun — Rp12.401,7 triliun (2016) menjadi Rp22.139,0 triliun (2024). Dalam dolar AS: US$1.396,3 miliar (2024, Bank Dunia).", lineChart(ECONOMY.nominalGdp.map((d) => ({ label: String(d.year), value: d.value })), { unit: " T", digits: 0, min: 10000, max: 24000 }), "", "BPS, via Indonesia Investments (silang-cek FRED/IMF); dolar AS: World Bank WDI")}
@@ -165,7 +165,7 @@ export function provincesView(params) {
   };
   const chips = ISLANDS.map((is) => `<a class="chip ${island === is ? "on" : ""}" href="${qs({ island: is })}">${is}</a>`).join("");
   const sortLink = (key, label) => `<a class="${sort === key ? "on" : ""}" href="${qs({ sort: key })}">${label}</a>`;
-  return `<div class="page-head"><h1>Provinsi</h1><p class="lede">12 provinsi dengan penduduk terbanyak, pertengahan 2024 (BPS). Cari, saring menurut pulau, atau urutkan.</p></div>
+  return `<div class="page-head"><h1>12 Provinsi Terbesar — dari 38 provinsi</h1><p class="lede">12 provinsi dengan penduduk terbanyak, pertengahan 2024 (BPS). Cari, saring menurut pulau, atau urutkan.</p></div>
   <div class="controls">
     <form id="prov-search" action="#/provinces" method="get">
       <input type="search" name="q" value="${params.get("q") || ""}" placeholder="Cari provinsi… (mis. Jawa)" aria-label="Cari provinsi">
@@ -174,8 +174,8 @@ export function provincesView(params) {
     <div class="chips" role="group" aria-label="Saring menurut pulau">${chips}</div>
     <div class="sorts">Urutkan: ${sortLink("pop", "Penduduk")} · ${sortLink("density", "Kepadatan")} · ${sortLink("name", "Nama")}</div>
   </div>
-  <p class="count">${rows.length} dari 12 provinsi ditampilkan${q ? ` untuk “${params.get("q")}”` : ""}${island !== "Semua" ? ` di ${island}` : ""}.</p>
-  ${rows.length ? `<div class="tbl-wrap"><table class="tbl">
+  <p class="count">${rows.length} dari 38 provinsi ditampilkan${q ? ` untuk “${params.get("q")}”` : ""}${island !== "Semua" ? ` di ${island}` : ""}.</p>
+  ${rows.length ? `<div class="tbl-wrap"><table class="tbl tbl-prov">
     <thead><tr><th>#</th><th>Provinsi</th><th>Pulau</th><th>Penduduk 2024</th><th>% nasional</th><th>Kepadatan (jiwa/km²)</th></tr></thead>
     <tbody>${rows.map((p, i) => `<tr>
       <td>${i + 1}</td>
@@ -222,7 +222,7 @@ export function indicatorsView(params) {
     return `#/indicators?${p.toString()}`;
   };
   const chips = IND_GROUPS.map((g) => `<a class="chip ${group === g ? "on" : ""}" href="${qs({ group: g })}">${g}</a>`).join("");
-  return `<div class="page-head"><h1>Indikator</h1><p class="lede">47 indikator resmi Indonesia dalam satu daftar — tiap baris membawa nilainya, tahunnya, dan sumbernya. Cari atau saring menurut kelompok.</p></div>
+  return `<div class="page-head"><h1>Indikator</h1><p class="lede">49 indikator resmi Indonesia dalam satu daftar — tiap baris membawa nilainya, tahunnya, dan sumbernya. Cari atau saring menurut kelompok.</p></div>
   <div class="controls">
     <form id="ind-search" action="#/indicators" method="get">
       <input type="search" name="q" value="${params.get("q") || ""}" placeholder="Cari indikator… (mis. inflasi, IPM, PDB)" aria-label="Cari indikator">
@@ -230,7 +230,7 @@ export function indicatorsView(params) {
     </form>
     <div class="chips" role="group" aria-label="Saring menurut kelompok">${chips}</div>
   </div>
-  <p class="count">${rows.length} dari 47 indikator ditampilkan${q ? ` untuk “${params.get("q")}”` : ""}${group !== "Semua" ? ` · kelompok ${group}` : ""}.</p>
+  <p class="count">${rows.length} dari 49 indikator ditampilkan${q ? ` untuk “${params.get("q")}”` : ""}${group !== "Semua" ? ` · kelompok ${group}` : ""}.</p>
   ${rows.length ? `<div class="tbl-wrap"><table class="tbl">
     <thead><tr><th>Indikator</th><th>Nilai</th><th>Tahun</th><th>Sumber</th></tr></thead>
     <tbody>${rows.map((r) => `<tr><td><b>${r.name}</b><br><span class="muted">${r.group}</span></td><td>${r.value}</td><td>${r.year}</td><td>${r.source}</td></tr>`).join("")}</tbody></table></div>` : `<p class="empty">Tidak ada indikator yang cocok. <a href="#/indicators">Tampilkan semua</a>.</p>`}

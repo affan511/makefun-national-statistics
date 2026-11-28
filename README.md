@@ -24,7 +24,7 @@ and on a phone. No build step, no network request, no copied branding.
 - **Provinsi** — the 12 largest provinces by 2024 population, with search,
   island filter chips, and sorting by population, density, or name; each
   province has its own detail page.
-- **Indikator** — 47 sourced indicators in one searchable, filterable index.
+- **Indikator** — 49 sourced indicators in one searchable, filterable index.
 - **Tentang & Sumber** — methodology and a source table for every figure.
 
 ## Data — real, cited, nothing invented
@@ -45,7 +45,7 @@ node serve.ts   # http://localhost:8080
 ## Files
 
 - `app/index.html`, `app/style.css` — page shell and original design
-- `app/data.js` — all figures + sources (47-indicator index included)
+- `app/data.js` — all figures + sources (49-indicator index included)
 - `app/charts.js` — dependency-free SVG chart builders
 - `app/map.js` — schematic clickable SVG map of the island groups
 - `app/views.js` — the six pages

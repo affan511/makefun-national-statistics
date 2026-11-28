@@ -110,14 +110,15 @@ export const PEOPLE = {
     expenditurePerCapita: 12341000, // Rp/year, adjusted
   },
   // population share by island group, percent (Ditjen Dukcapil, Semester I 2024,
-  // total 282,477,584 people; Maluku & Papua is the computed remainder)
+  // total 282,477,584 people; Maluku 1,17% and Papua 2,00% per the same release)
   islandShares: [
     { island: "Jawa", share: 55.93, people: 157393610 },
     { island: "Sumatera", share: 21.81, people: 61583691 },
     { island: "Sulawesi", share: 7.36, people: 20783350 },
     { island: "Kalimantan", share: 6.18, people: 17454078 },
     { island: "Bali & Nusa Tenggara", share: 5.56, people: 15711214 },
-    { island: "Maluku & Papua", share: 3.16, people: null, computed: true },
+    { island: "Papua", share: 2.0, people: 5649552 },
+    { island: "Maluku", share: 1.17, people: 3084148 },
   ],
 };
 
@@ -145,7 +146,8 @@ export const ISLAND_GROUPS = [
   { key: "Kalimantan", share: 6.18, people: 17454078, note: "Pulau terbesar menurut luas; 5 provinsi.", source: "Ditjen Dukcapil, Semester I 2024" },
   { key: "Sulawesi", share: 7.36, people: 20783350, note: "6 provinsi; pusatnya Makassar.", source: "Ditjen Dukcapil, Semester I 2024" },
   { key: "Bali & Nusa Tenggara", share: 5.56, people: 15711214, note: "3 provinsi: Bali, NTB, NTT.", source: "Ditjen Dukcapil, Semester I 2024" },
-  { key: "Maluku & Papua", share: 3.16, people: null, computed: true, note: "Sisa hitung dari total nasional; 8 provinsi.", source: "Ditjen Dukcapil, Semester I 2024 (dihitung)" },
+  { key: "Papua", share: 2.0, people: 5649552, note: "6 provinsi di Pulau Papua.", source: "Ditjen Dukcapil, Semester I 2024" },
+  { key: "Maluku", share: 1.17, people: 3084148, note: "2 provinsi: Maluku dan Maluku Utara.", source: "Ditjen Dukcapil, Semester I 2024" },
 ];
 
 // 42 sourced indicators — the full index behind every page of this site.
@@ -161,6 +163,8 @@ export const INDICATORS = [
   { group: "Kependudukan", name: "Penduduk Pulau Sulawesi", value: "20,8 juta jiwa (7,36%)", year: "2024", source: "Ditjen Dukcapil" },
   { group: "Kependudukan", name: "Penduduk Pulau Kalimantan", value: "17,5 juta jiwa (6,18%)", year: "2024", source: "Ditjen Dukcapil" },
   { group: "Kependudukan", name: "Penduduk Bali & Nusa Tenggara", value: "15,7 juta jiwa (5,56%)", year: "2024", source: "Ditjen Dukcapil" },
+  { group: "Kependudukan", name: "Penduduk Pulau Papua", value: "5,6 juta jiwa (2,00%)", year: "2024", source: "Ditjen Dukcapil" },
+  { group: "Kependudukan", name: "Penduduk Pulau Maluku", value: "3,1 juta jiwa (1,17%)", year: "2024", source: "Ditjen Dukcapil" },
   { group: "Kependudukan", name: "Provinsi terbanyak: Jawa Barat", value: "50.345.200 jiwa", year: "2024", source: "BPS" },
   { group: "Kependudukan", name: "Provinsi terpadat: DKI Jakarta", value: "16.165 jiwa/km²", year: "2024", source: "BPS" },
   { group: "Wilayah", name: "Luas daratan", value: "1.890.180 km²", year: "2024", source: "Kemendagri / BIG" },
@@ -212,7 +216,7 @@ export const SOURCES = [
   { figure: "Pengangguran terbuka (TPT) Agustus 2024 4,91% dan deret 2019–2024", source: "BPS, Sakernas Agustus", note: "Deret Agustus tiap tahun." },
   { figure: "Kemiskinan September 2024 8,57% (24,06 juta jiwa) dan deret 2019–2024", source: "BPS, rilis kemiskinan September 2024", note: "Deret September tiap tahun." },
   { figure: "IPM 2024 75,02; UHH 74,15; HLS 13,21; RLS 8,85; pengeluaran Rp12,341 juta", source: "BPS, Indeks Pembangunan Manusia 2024 (rilis 15 Nov 2024)", note: "IPM 2023: 74,39; kategori IPM 2024: Tinggi." },
-  { figure: "Sebaran penduduk menurut pulau (Jawa 55,93%; Sumatera 21,81%; dst.)", source: "Ditjen Dukcapil Kemendagri, Data Kependudukan Bersih Semester I 2024", note: "Total 282.477.584 jiwa; Maluku & Papua adalah sisa hitung dari total." },
+  { figure: "Sebaran penduduk menurut pulau (Jawa 55,93%; Sumatera 21,81%; dst.)", source: "Ditjen Dukcapil Kemendagri, Data Kependudukan Bersih Semester I 2024", note: "Total 282.477.584 jiwa; Maluku 1,17% dan Papua 2,00% menurut rilis yang sama." },
   { figure: "Luas wilayah 1.890.180 km²; 17.380 pulau; 38 provinsi; 514 kabupaten/kota", source: "Kemendagri Kepmendagri 300.2.2-2430/2025 dan Badan Informasi Geospasial (Gazeter 2024)", note: "514 = 416 kabupaten + 98 kota." },
   { figure: "Rasio utang 38,9% terhadap PDB (Sep 2024); konsumsi rumah tangga 54% PDB", source: "Kemenko Perekonomian / BPS, 2024–2025", note: "Angka pembanding, bukan deret utama." },
 ];
